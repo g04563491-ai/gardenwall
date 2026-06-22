@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-image: url('https://img.freepik.com/premium-vector/cyber-security-concept-with-hud-element-blue-tone-background_99087-130.jpg');
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .login-container {
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    margin-right: 20px;
+  }
+  .login-container input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.7); /* Transparent input background */
+  }
+  .login-container label {
+    color: #333; /* Label color */
+  }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <form id="login-form">
+    <label for="member-id">Member ID:</label>
+    <input type="text" id="member-id" name="member-id" placeholder="Enter Member ID">
+    <label for="access-code">Access Code:</label>
+    <input type="password" id="access-code" name="access-code" placeholder="Enter Access Code">
+    <button type="submit">Login</button>
+  </form>
+</div>
+
+<script>
+  document.getElementById('login-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    var memberId = document.getElementById('member-id').value.trim().toUpperCase();
+    var accessCode = document.getElementById('access-code').value.trim();
+
+    // Check if the credentials are correct
+    if ((memberId === "JMCEO" && accessCode === "5901") || 
+        (memberId === "BHCFO" && accessCode === "1879") || 
+        (memberId === "EBCAO" && accessCode === "2018")) {
+      var successImg = document.createElement("img");
+      successImg.src = "https://i.pinimg.com/originals/3b/7e/2f/3b7e2fed4c208da46ba0a55d980d098f.gif";
+      successImg.alt = "Success";
+      successImg.style.width = "100%";
+      successImg.style.height = "100%";
+      document.body.innerHTML = ''; // Clear body
+      document.body.appendChild(successImg); // Display success GIF
+      setTimeout(function() {
+        window.location.href = 'index.html'; // Redirect to index.html after 3 seconds
+      }, 3000);
+    } else {
+      var errorImg = document.createElement("img");
+      errorImg.src = "https://t4.ftcdn.net/jpg/03/77/78/17/360_F_377781792_j2jOYENO4CDuw9Y6rmioE1yfE1X5L3sv.jpg";
+      errorImg.alt = "Error";
+      errorImg.style.width = "100%";
+      errorImg.style.height = "100%";
+      document.body.innerHTML = ''; // Clear body
+      document.body.appendChild(errorImg); // Display error image
+      setTimeout(function() {
+        window.location.href = 'login.html'; // Redirect back to login.html after 3 seconds
+      }, 3000);
+    }
+  });
+</script>
+
+</body>
+</html>

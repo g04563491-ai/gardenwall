@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Garden Wall Files</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#8f8f8f;
+    font-family:"Book Antiqua", Georgia, serif;
+}
+
+/* TOP FILE TABS */
+
+#tabs{
+    width:900px;
+    margin:20px auto 0 auto;
+    display:flex;
+    gap:6px;
+}
+
+.tab{
+    background:#d9c28c;
+    border:2px solid #4a3d22;
+    border-bottom:none;
+    padding:10px 25px;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:8px 8px 0 0;
+    box-shadow:2px -1px 4px rgba(0,0,0,0.3);
+}
+
+.tab:hover{
+    background:#e7d4a8;
+}
+
+/* FILE */
+
+#file{
+    width:900px;
+    height:700px;
+    margin:auto;
+    background:#e8d3a4;
+    border:3px solid #4a3d22;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+    position:relative;
+    overflow:hidden;
+}
+
+/* SIDE INFO */
+
+#sidebar{
+    position:absolute;
+    left:0;
+    top:0;
+    width:170px;
+    height:100%;
+    background:#d5bc85;
+    border-right:2px dashed #7a6640;
+    padding:20px;
+    box-sizing:border-box;
+    font-size:12px;
+}
+
+.infohead{
+    background:black;
+    color:white;
+    padding:4px;
+    text-align:center;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+/* MAIN PAGE */
+
+#main{
+    margin-left:170px;
+    height:100%;
+    position:relative;
+}
+
+/* COVER PAGE */
+
+#cover{
+    text-align:center;
+    padding-top:40px;
+}
+
+#cover img{
+    width:150px;
+}
+
+#cover h1{
+    font-size:48px;
+    margin-top:15px;
+    line-height:1.1;
+}
+
+.classified{
+    margin-top:30px;
+    display:inline-block;
+    border:4px solid darkred;
+    color:darkred;
+    padding:10px 30px;
+    font-size:32px;
+    transform:rotate(-10deg);
+}
+
+/* PAGES */
+
+.page{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#f5e6bf;
+    padding:40px;
+    box-sizing:border-box;
+
+    transform-origin:left center;
+    transform:rotateY(-90deg);
+    opacity:0;
+
+    transition:
+        transform 0.8s ease,
+        opacity 0.8s ease;
+}
+
+.page.active{
+    transform:rotateY(0deg);
+    opacity:1;
+}
+
+.page h2{
+    border-bottom:2px solid #555;
+    padding-bottom:10px;
+}
+
+.review{
+    display:flex;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.review img{
+    width:90px;
+    margin-left:20px;
+}
+
+ul{
+    line-height:2;
+}
+
+</style>
+</head>
+<body>
+
+<div id="tabs">
+    <div class="tab" onclick="showPage('reviews')">REVIEWS</div>
+    <div class="tab" onclick="showPage('films')">FILMS</div>
+    <div class="tab" onclick="showPage('books')">BOOKS</div>
+    <div class="tab" onclick="showPage('dev')">DEV_ACCESS</div>
+</div>
+
+<div id="file">
+
+    <div id="sidebar">
+
+        <div class="infohead">ACCESS STATUS</div>
+        <p>GRANTED</p>
+
+        <div class="infohead">FILE CREATED</div>
+        <p>1829</p>
+
+        <div class="infohead">ARCHIVE STATUS</div>
+        <p>ACTIVE</p>
+
+        <div class="infohead">CLASSIFICATION</div>
+        <p>RESTRICTED</p>
+
+    </div>
+
+    <div id="main">
+
+        <div id="cover">
+            <img src="crest.jpg" alt="Crest">
+
+            <h1>
+                Garden Wall<br>
+                Files
+            </h1>
+
+            <div class="classified">
+                FOR YOUR EYES ONLY
+            </div>
+        </div>
+
+        <!-- REVIEWS -->
+
+        <div id="reviews" class="page">
+
+            <h2>Critical Reviews</h2>
+
+            <div class="review">
+                <span>
+                "Amazing, it feels like real life" — The FT
+                </span>
+                <img src="review.gif" alt="">
+            </div>
+
+            <div class="review">
+                <span>
+                "Page turner" — The Times
+                </span>
+                <img src="review.gif" alt="">
+            </div>
+
+            <div class="review">
+                <span>
+                "An awful depiction of human suffering" — The Guardian
+                </span>
+                <img src="1star.gif" alt="">
+            </div>
+
+        </div>
+
+        <!-- FILMS -->
+
+        <div id="films" class="page">
+
+            <h2>Film Archive</h2>
+
+            <ul>
+                <li>Garden Wall, the Devil's Strike — 2018</li>
+                <li>Garden Wall the Movie — 2018</li>
+                <li>Garden Wall the Definitive Edition — 2019</li>
+                <li>Garden Wall Apocalypse — 2019</li>
+                <li>Garden Wall Christmas Special — 2020</li>
+                <li>Garden Wall, Where Was I? — 2021</li>
+                <li>Garden Wall 2023 Christmas Special — 2023</li>
+            </ul>
+
+        </div>
+
+        <!-- BOOKS -->
+
+        <div id="books" class="page">
+
+            <h2>Published Files</h2>
+
+            <ul>
+                <li>Garden Wall I: Origins — 1829</li>
+                <li>Garden Wall II: Welcome to Garden Wall — 1830</li>
+                <li>Garden Wall III: A New Recruit — 1833</li>
+                <li>Garden Wall III: The Ballad of Night Spark — 1837</li>
+                <li>Garden Wall IV: Death Comes To All Of Us — 1845</li>
+                <li>Garden Wall V: The Ezly Files — 1854</li>
+                <li>Garden Wall VI: In The Death Of Winter — 1863</li>
+                <li>Garden Wall VII: I've Been Expecting You — 1870</li>
+                <li>Garden Wall VIII: I Almost Killed Him — 1876</li>
+                <li>Garden Wall IX: An Old Friend — 1884</li>
+                <li>Garden Wall XI: A New Ruler — 1897</li>
+                <li>Garden Wall XII: Born To Be King — 1908</li>
+                <li>The Night Spark Trilogy — 1916</li>
+                <li>Garden Wall XIV: The Private Files — 1932</li>
+                <li>Garden Wall XV: The Last Waltz Volume I — 1939</li>
+                <li>Garden Wall XVI: The Last Waltz Volume II — 1944</li>
+            </ul>
+
+        </div>
+
+        <!-- DEV ACCESS -->
+
+        <div id="dev" class="page">
+
+            <h2>Developer Access</h2>
+
+            <p>
+                Clearance level insufficient.
+            </p>
+
+            <p>
+                Additional authorisation required.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showPage(pageId){
+
+    document.querySelectorAll('.page').forEach(page=>{
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+}
+
+</script>
+
+</body>
+</html>
